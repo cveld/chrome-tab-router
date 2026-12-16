@@ -13,10 +13,14 @@ export default defineContentScript({
   ),
   main() {
     registerChromeMessaging();
-    registerDocumentEventing();
+    // Handlers first: registerDocumentEventing() ends by pinging the page, and
+    // the page answers synchronously with its get* requests. Registered later,
+    // those requests hit a content script without handlers and were dropped,
+    // which left the web app without instance id or group code.
     registerContentChromeInstanceIdHandler();
     registerContentGroupcodeHandler();
     registerContentOpenUrlHandler();
+    registerDocumentEventing();
 
     chrome.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
       if (msg.color) {
