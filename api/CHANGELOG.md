@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/cveld/chrome-tab-router/compare/webapp-api-v1.1.0...webapp-api-v1.1.1) (2026-12-16)
+
+
+### Miscellaneous Chores
+
+* **webapp-api:** Synchronize webapp versions
+
 ## [1.1.0](https://github.com/cveld/chrome-tab-router/compare/webapp-api-v1.0.0...webapp-api-v1.1.0) (2026-10-01)
 
 
