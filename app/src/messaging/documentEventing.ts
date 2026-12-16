@@ -60,7 +60,12 @@ export function ensureDocumentEventing(): void {
     dispatchEventToContentScript({ type: 'pong' });
   });
   eventHandlers.set('pong', () => setContentScriptReady());
-  eventHandlers.set('contentscriptready', () => setContentScriptReady());
+  // 'contentscriptready' is sent once every content-script handler is
+  // registered. A 'ping' can arrive earlier, flip the flag, and trigger get*
+  // requests that the content script silently drops because its handlers are
+  // not there yet. Always notify subscribers here (the store does not dedupe)
+  // so those requests are repeated now that they can be answered.
+  eventHandlers.set('contentscriptready', () => contentScriptReadyStore.set(true));
   eventHandlers.set('backgroundunreachable', event => {
     const payload = event.payload as { error?: string } | undefined;
     backgroundErrorStore.set(payload?.error || 'Unknown error');
