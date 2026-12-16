@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.1](https://github.com/cveld/chrome-tab-router/compare/extension-v0.10.0...extension-v0.10.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **chromeextension:** register content handlers before pinging the page ([2649f6e](https://github.com/cveld/chrome-tab-router/commit/2649f6eae583df86ab992f0511bb6f50a3150fbd))
+
 ## [0.10.0](https://github.com/cveld/chrome-tab-router/compare/extension-v0.9.1...extension-v0.10.0) (2026-11-06)
 
 
