@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/cveld/chrome-tab-router/compare/webapp-app-v1.1.0...webapp-app-v1.1.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **app:** repeat bridge requests when the content script announces itself ([bd8ee66](https://github.com/cveld/chrome-tab-router/commit/bd8ee669c56fc708b9a1fc638eec614a274f627f))
+
 ## [1.1.0](https://github.com/cveld/chrome-tab-router/compare/webapp-app-v1.0.0...webapp-app-v1.1.0) (2026-10-01)
 
 
